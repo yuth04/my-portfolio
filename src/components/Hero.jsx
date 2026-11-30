@@ -72,8 +72,89 @@ const Hero = () => {
               </span>{" "}
               {t("hero.des")}
             </motion.p>
-
             <motion.div {...m(0.32)} className="mt-8 flex flex-wrap gap-3.5">
+              {/* Primary — gradient + shine sweep */}
+              <motion.a
+                href="#about"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                className="group relative inline-flex items-center justify-center overflow-hidden
+               rounded-xl px-7 py-3.5 text-[15px] font-bold text-white
+               bg-gradient-to-br from-violet-600 via-purple-600 to-fuchsia-600
+               shadow-[0_16px_34px_-16px_rgba(124,58,237,0.9)]
+               transition-shadow duration-300
+               hover:shadow-[0_20px_40px_-12px_rgba(168,85,247,0.8)]
+               focus-visible:outline focus-visible:outline-2
+               focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+              >
+                {/* Shine sweep on hover */}
+                <span
+                  className="pointer-events-none absolute inset-0 -translate-x-full
+                     bg-gradient-to-r from-transparent via-white/25 to-transparent
+                     transition-transform duration-700 ease-out
+                     group-hover:translate-x-full"
+                />
+
+                {/* Top inner highlight */}
+                <span
+                  className="pointer-events-none absolute inset-x-0 top-0 h-px
+                     bg-gradient-to-r from-transparent via-white/60 to-transparent"
+                />
+
+                <span className="relative z-10 flex items-center gap-2">
+                  {t("hero.btn_know")}
+                  <svg
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </motion.a>
+
+              {/* Secondary — glass with gradient border */}
+              <motion.a
+                href="#contact"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 400, damping: 22 }}
+                className="group relative inline-flex items-center justify-center rounded-xl p-[1px]
+               bg-gradient-to-br from-slate-300/60 via-slate-200/30 to-slate-300/60
+               dark:from-white/20 dark:via-white/5 dark:to-white/20
+               transition-colors duration-300
+               hover:from-violet-400 hover:via-fuchsia-400 hover:to-violet-400
+               focus-visible:outline focus-visible:outline-2
+               focus-visible:outline-offset-2 focus-visible:outline-violet-400"
+              >
+                <span
+                  className="relative flex items-center gap-2 rounded-[11px]
+                     bg-white px-7 py-3.5 text-[15px] font-bold
+                     text-slate-800 dark:bg-[#0B0714] dark:text-white
+                     transition-colors duration-300
+                     group-hover:bg-violet-50 dark:group-hover:bg-violet-500/10"
+                >
+                  {t("hero.hire_me")}
+                  <svg
+                    className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </span>
+              </motion.a>
+            </motion.div>
+            {/* <motion.div {...m(0.32)} className="mt-8 flex flex-wrap gap-3.5">
               <a
                 href="#about"
                 className="inline-flex items-center justify-center rounded-xl
@@ -99,7 +180,7 @@ const Hero = () => {
               >
                 {t("hero.hire_me")}
               </a>
-            </motion.div>
+            </motion.div> */}
           </div>
 
           {/* ---------- right: modern portrait section ---------- */}
