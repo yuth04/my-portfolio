@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { galaxyArmA, galaxyArmB, galaxyDust } from "../data/galaxy";
+import { galaxyArmA, galaxyArmB } from "../data/galaxy";
 
 export default function HeroGalaxy() {
   return (
@@ -53,36 +53,6 @@ export default function HeroGalaxy() {
                          rgba(34,211,238,0.5),
                          transparent_80%)]"
         />
-
-        {/* ===== DUST PARTICLES (extra tech as faint stars) ===== */}
-        {galaxyDust.map((s, i) => {
-          const angle = (i / galaxyDust.length) * 360;
-          const radius = 44 + (i % 3) * 2;
-          const rad = (angle * Math.PI) / 180;
-          const x = 50 + Math.cos(rad) * radius;
-          const y = 50 + Math.sin(rad) * radius;
-          const Icon = s.icon;
-          return (
-            <motion.div
-              key={s.name}
-              aria-hidden
-              className="absolute -translate-x-1/2 -translate-y-1/2
-                         grid h-6 w-6 place-items-center rounded-full
-                         bg-white/40 dark:bg-white/5
-                         backdrop-blur-sm opacity-60"
-              style={{ top: `${y}%`, left: `${x}%` }}
-              animate={{ opacity: [0.25, 0.6, 0.25] }}
-              transition={{
-                duration: 3 + (i % 3),
-                repeat: Infinity,
-                delay: i * 0.4,
-                ease: "easeInOut",
-              }}
-            >
-              <Icon size={11} className={s.color} />
-            </motion.div>
-          );
-        })}
 
         {/* ===== ARM A — main stack (clockwise) ===== */}
         <motion.div
@@ -171,16 +141,6 @@ export default function HeroGalaxy() {
           })}
         </motion.div>
 
-        {/* ===== OUTER DASHED ORBIT ===== */}
-        <motion.div
-          aria-hidden
-          animate={{ rotate: 360 }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-          className="absolute inset-2 rounded-full
-                     border border-dashed
-                     border-violet-400/30 dark:border-violet-300/20"
-        />
-
         {/* ===== SHOOTING STARS ===== */}
         {[0, 1, 2].map((i) => (
           <motion.div
@@ -201,7 +161,7 @@ export default function HeroGalaxy() {
           />
         ))}
 
-        {/* ===== GALACTIC CORE (no text — rotating tech prism) ===== */}
+        {/* ===== GALACTIC CORE (no black center — pure glow) ===== */}
         <div className="absolute inset-[30%] grid place-items-center">
           {/* outer pulsing violet glow */}
           <motion.div
@@ -225,29 +185,14 @@ export default function HeroGalaxy() {
                        bg-[radial-gradient(circle,#ec4899_0%,transparent_70%)]"
           />
 
-          {/* glass core */}
-          <div
-            className="relative grid h-24 w-24 md:h-28 md:w-28 place-items-center rounded-full
-                       border border-white/50 dark:border-white/25
-                       bg-white/90 dark:bg-[#0c0a18]/85 backdrop-blur-xl
-                       shadow-[0_0_50px_14px_rgba(139,92,246,0.55)]
-                       transition-transform duration-500
-                       group-hover:scale-110 overflow-hidden"
-          >
-            {/* inner highlight */}
-            <div
-              aria-hidden
-              className="absolute inset-1 rounded-full
-                         bg-[radial-gradient(circle_at_30%_25%,rgba(255,255,255,0.9),transparent_55%)]
-                         dark:bg-[radial-gradient(circle_at_30%_25%,rgba(167,139,250,0.5),transparent_55%)]"
-            />
-
-            {/* rotating conic gradient ring inside the glass */}
+          {/* glowing core (no black background) */}
+          <div className="relative grid h-24 w-24 md:h-28 md:w-28 place-items-center rounded-full">
+            {/* rotating conic gradient ring */}
             <motion.div
               aria-hidden
               animate={{ rotate: 360 }}
               transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-2 rounded-full opacity-40
+              className="absolute inset-2 rounded-full opacity-70
                          bg-[conic-gradient(from_0deg,
                              #7c3aed, #ec4899, #22d3ee, #7c3aed)]
                          blur-[6px]"

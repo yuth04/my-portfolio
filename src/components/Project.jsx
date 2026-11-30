@@ -52,17 +52,85 @@ const Project = () => {
                  transition-all duration-300 hover:-translate-y-1
                  hover:border-gray-300 dark:hover:border-gray-600"
           >
-            {/* Image */}
+            {/* Image + modern hover overlay */}
             <div className="relative overflow-hidden h-36">
               <img
                 src={project.image}
                 alt={project.key}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full object-cover transition-transform duration-700 ease-out
+                           group-hover:scale-110"
               />
+
+              {/* Base gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+
+              {/* Modern overlay veil */}
+              <div
+                className="absolute inset-0 z-10
+                           bg-gradient-to-br from-purple-600/85 via-slate-900/80 to-pink-600/85
+                           opacity-0 transition-all duration-500 ease-out
+                           group-hover:opacity-100"
+              >
+                {/* Inner glow ring */}
+                <div className="absolute inset-2 rounded-xl border border-white/20
+                                opacity-0 transition-opacity duration-700 delay-100
+                                group-hover:opacity-100" />
+
+                {/* Content */}
+                <div className="relative flex h-full flex-col items-center justify-center gap-2.5 px-3">
+                  {/* tiny label */}
+                  <span
+                    className="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/70
+                               translate-y-2 opacity-0
+                               transition-all duration-500 delay-75
+                               group-hover:translate-y-0 group-hover:opacity-100"
+                  >
+                    {t('project.view')}
+                  </span>
+
+                  {/* Buttons row */}
+                  <div className="flex items-center gap-2">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 rounded-full
+                                 bg-white/10 backdrop-blur-md border border-white/30
+                                 px-3.5 py-1.5 text-[11px] font-semibold text-white
+                                 shadow-lg shadow-black/20
+                                 translate-y-3 opacity-0
+                                 transition-all duration-500 delay-150
+                                 group-hover:translate-y-0 group-hover:opacity-100
+                                 hover:bg-white hover:text-slate-900 hover:shadow-xl
+                                 hover:scale-105"
+                    >
+                      <FaGithub size={12} /> {t("project.github")}
+                    </a>
+
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-1.5 rounded-full
+                                 bg-white text-slate-900
+                                 px-3.5 py-1.5 text-[11px] font-semibold
+                                 shadow-lg shadow-purple-900/40
+                                 translate-y-3 opacity-0
+                                 transition-all duration-500 delay-200
+                                 group-hover:translate-y-0 group-hover:opacity-100
+                                 hover:bg-purple-500 hover:text-white hover:shadow-xl
+                                 hover:scale-105"
+                    >
+                      {t("project.live_demo")} 
+                      {/* <FaExternalLinkAlt size={9} /> */}
+                    </a>
+                  </div>
+                </div>
+              </div>
+
               {/* Badge */}
               <div
-                className="absolute bottom-2.5 left-3 flex items-center gap-1.5
+                className="absolute bottom-2.5 left-3 z-20 flex items-center gap-1.5
                         bg-black/40 backdrop-blur-sm border border-white/15
                         px-2.5 py-1 rounded-full"
               >
@@ -110,28 +178,6 @@ const Project = () => {
                     </span>
                   );
                 })}
-              </div>
-
-              {/* Links */}
-              <div className="flex items-center justify-between">
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400
-                       hover:text-gray-900 dark:hover:text-white transition-colors"
-                >
-                  <FaGithub size={13} /> {t("project.github")}
-                </a>
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-xs font-semibold
-                       text-purple-500 hover:underline"
-                >
-                  {t("project.live_demo")} <FaExternalLinkAlt size={10} />
-                </a>
               </div>
             </div>
           </div>

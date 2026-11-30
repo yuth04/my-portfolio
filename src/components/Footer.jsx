@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import FooterIcons from "./FooterIcons";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import {
   Home,
   User,
@@ -30,11 +31,11 @@ const Footer = () => {
   const [copiedItem, setCopiedItem] = useState(null);
 
   const lists = [
-    { key: "home", label: t("footer.links.home") },
-    { key: "about", label: t("footer.links.about") },
-    { key: "service", label: t("footer.links.service") },
-    { key: "project", label: t("footer.links.project") },
-    { key: "contact", label: t("footer.links.contact") },
+    { key: "home", path: "/", label: t("footer.links.home") },
+    { key: "about", path: "/about", label: t("footer.links.about") },
+    { key: "service", path: "/service", label: t("footer.links.service") },
+    { key: "project", path: "/project", label: t("footer.links.project") },
+    { key: "contact", path: "/contact", label: t("footer.links.contact") },
   ];
 
   const info = ["+855 86 721 976", "yuth.code@gmail.com"];
@@ -47,9 +48,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative overflow-hidden text-[#c8c8d8] bg-[#150C27]"
-
-    >
+    <footer className="relative overflow-hidden text-[#c8c8d8] bg-[#150C27]">
       {/* Subtle top noise line */}
       <div
         style={{
@@ -101,7 +100,7 @@ const Footer = () => {
           gridTemplateColumns: "1.6fr 1fr 1fr",
           gap: "64px",
         }}
-        className="footer-grid "
+        className="footer-grid"
       >
         {/* ── Brand ── */}
         <motion.div variants={itemVariants}>
@@ -117,7 +116,6 @@ const Footer = () => {
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text",
-                
               }}
             >
               {t("footer.name")}
@@ -169,42 +167,30 @@ const Footer = () => {
             Navigation
           </p>
 
-          <nav style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+          <nav className="flex flex-col gap-2">
             {lists.map((item, i) => (
-              <motion.a
+              <motion.div
                 key={item.key}
-                href={`#${item.key}`}
                 initial={{ opacity: 0, x: -8 }}
                 whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
                 transition={{ delay: 0.05 * i, duration: 0.4 }}
                 whileHover={{ x: 4 }}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  padding: "9px 12px",
-                  borderRadius: "8px",
-                  color: "#8888aa",
-                  textDecoration: "none",
-                  fontSize: "13.5px",
-                  fontWeight: "500",
-                  transition: "color 0.2s, background 0.2s",
-                  width: "fit-content",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = "#e0e0f0";
-                  e.currentTarget.style.background = "#ffffff08";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = "#8888aa";
-                  e.currentTarget.style.background = "transparent";
-                }}
               >
-                <span style={{ color: "#6c47ff", opacity: 0.8 }}>
-                  {linkIcons[item.key]}
-                </span>
-                {item.label}
-              </motion.a>
+                <Link
+                  to={item.path}
+                  className="group flex w-fit items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] font-medium text-slate-400 transition-colors duration-200 hover:bg-white/5 hover:text-white"
+                >
+                  <span className="text-violet-400/80 transition-colors group-hover:text-violet-300">
+                    {linkIcons[item.key]}
+                  </span>
+                  {item.label}
+                  <ArrowUpRight
+                    size={12}
+                    className="ml-0.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-60"
+                  />
+                </Link>
+              </motion.div>
             ))}
           </nav>
         </motion.div>
@@ -229,6 +215,7 @@ const Footer = () => {
           >
             {/* Email */}
             <motion.button
+              type="button"
               whileHover={{ x: 4 }}
               onClick={() => handleCopy(info[1], "email")}
               style={{
@@ -278,6 +265,7 @@ const Footer = () => {
 
             {/* Phone */}
             <motion.button
+              type="button"
               whileHover={{ x: 4 }}
               onClick={() => handleCopy(info[0], "phone")}
               style={{
@@ -342,6 +330,7 @@ const Footer = () => {
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
         transition={{ delay: 0.6, duration: 0.6 }}
         style={{
           borderTop: "1px solid #ffffff09",
@@ -355,7 +344,6 @@ const Footer = () => {
           flexWrap: "wrap",
         }}
       >
-        <div></div>
         <p
           style={{
             fontSize: "12px",
@@ -386,8 +374,6 @@ const Footer = () => {
       </motion.div>
 
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap');
-
         @keyframes pulse {
           0%, 100% { opacity: 1; }
           50% { opacity: 0.5; }
