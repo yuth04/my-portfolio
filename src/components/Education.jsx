@@ -1,190 +1,139 @@
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
+import { GraduationCap, CheckCircle2 } from "lucide-react";
+
 const Education = () => {
   const { t } = useTranslation();
 
-  const pathVariants = {
-    hidden: { pathLength: 0 },
-    visible: {
-      pathLength: 1.9,
-      transition: { duration: 5, ease: "easeInOut" },
+  const timelineData = [
+    {
+      year: "2010 - 2016",
+      title: t("education.primary_school"),
+      desc: t("education.primary_info"),
     },
-  };
-  const svgPath =
-    "M0 100 C 200 0, 300 150, 500 100 C 700 50, 800 200, 1000 100";
+    {
+      year: "2016 - 2019",
+      title: t("education.secondary_school"),
+      desc: t("education.secondary_info"),
+    },
+    {
+      year: "2019 - 2022",
+      title: t("education.high_school"),
+      desc: t("education.high_school_info"),
+    },
+    {
+      year: "2022 - 2026",
+      title: t("education.bachelor_degree"),
+      desc: t("education.bachelor_info"),
+    },
+  ];
 
   return (
-    <section className="relative w-full py-10 px-6 overflow-hidden bg-transparent">
+    <section className="relative w-full py-24 bg-transparent overflow-hidden">
+      {/* Background ambient glow */}
+      <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-[120px] pointer-events-none -translate-y-1/2" />
+
       {/* ================= HEADER ================= */}
-      <div className="text-center mb-20 px-6" data-aos="fade-up">
-        <h2 className="text-3xl md:text-4xl font-bold dark:text-white text-slate-800">
+      <div className="text-center mb-20 relative z-10" data-aos="fade-up">
+        <h2 className="text-3xl md:text-4xl font-bold dark:text-white text-slate-800 tracking-tight">
           {t("education.our_education")}
         </h2>
+        <p className="mt-4 text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
+          {t("education.description")}
+        </p>
       </div>
 
-      {/* ================= DESKTOP ================= */}
-      <div className="relative hidden md:block w-full h-[400px]">
-        <motion.svg
-          className="absolute inset-0 w-full h-full"
-          viewBox="0 0 1000 200"
-          preserveAspectRatio="none"
-        >
-          <motion.path
-            d={svgPath}
-            fill="none"
-            stroke="#A855F7"
-            strokeWidth="4"
-            vectorEffect="non-scaling-stroke"
-            variants={pathVariants}
-            initial="hidden"
-            animate="visible"
-            // style={{ width: "100%", height: "100%" }}
+      {/* ================= MAIN CONTAINER ================= */}
+      <div className="relative max-w-5xl mx-auto px-4 md:px-0">
+        {/* The Vertical Glowing Spine */}
+        <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-slate-200 dark:bg-slate-800 md:-translate-x-1/2">
+          {/* Animated glowing pulse down the line */}
+          <motion.div
+            initial={{ height: 0 }}
+            whileInView={{ height: "100%" }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+            className="absolute top-0 left-0 w-full bg-gradient-to-b from-purple-500 via-pink-500 to-transparent"
           />
-        </motion.svg>
-
-        {/* Primary School */}
-        <div
-          className="absolute -translate-x-1/2 top-[24%] left-[10%]"
-          data-aos="zoom-in"
-        >
-          <p className="text-sm font-semibold text-purple-500 text-center mb-2">
-            2010-2016
-          </p>
-          <div className="w-4 h-4 mx-auto rounded-full bg-purple-500 shadow-[0_0_14px_6px_rgba(168,85,247,0.9)]" />
-          <div className="w-48 p-4 mt-8 rounded-xl backdrop-blur-md bg-white/10 border border-purple-500/30">
-            <h5 className="text-sm font-bold text-purple-500">
-              {t("education.primary_school")}
-            </h5>
-            <p className="text-xs text-slate-400">
-              {t("education.primary_info")}
-            </p>
-          </div>
         </div>
 
-        {/* Secondary School */}
-        <div
-          className="absolute -translate-x-1/2 top-[44%] left-[30%]"
-          data-aos="zoom-in"
-          data-aos-delay="200"
-        >
-          <p className="text-sm font-semibold text-purple-500 text-center mb-2">
-            2016-2019
-          </p>
-          <div className="w-4 h-4 mx-auto rounded-full bg-purple-500 shadow-[0_0_14px_6px_rgba(168,85,247,0.9)]" />
-          <div className="w-48 p-4 mt-8 rounded-xl backdrop-blur-md bg-white/10 border border-purple-500/30 -translate-y-[200px]">
-            <h5 className="text-sm font-bold text-purple-500">
-              {t("education.secondary_school")}
-            </h5>
-            <p className="text-xs text-slate-400">
-              {t("education.secondary_info")}
-            </p>
-          </div>
-        </div>
+        <div className="space-y-12 md:space-y-24">
+          {timelineData.map((item, index) => {
+            const isEven = index % 2 === 0;
 
-        {/* High School */}
-        <div
-          className="absolute -translate-x-1/2 top-[37%] left-[55%]"
-          data-aos="zoom-in"
-          data-aos-delay="400"
-        >
-          <p className="text-sm font-semibold text-purple-500 text-center mb-2">
-            2019-2022
-          </p>
-          <div className="w-4 h-4 mx-auto rounded-full bg-purple-500 shadow-[0_0_14px_6px_rgba(168,85,247,0.9)]" />
-          <div className="w-48 p-4 rounded-xl backdrop-blur-md bg-white/10 border border-purple-500/30 -translate-y-[-40px]">
-            <h5 className="text-sm font-bold text-purple-500">
-              {t("education.high_school")}
-            </h5>
-            <p className="text-xs text-slate-400">
-              {t("education.high_school_info")}
-            </p>
-          </div>
-        </div>
+            return (
+              <div
+                key={index}
+                className={`relative flex flex-col md:flex-row items-start md:items-center w-full
+                  ${isEven ? "md:flex-row" : "md:flex-row-reverse"}`}
+              >
+                {/* --- CARD --- */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  className={`w-full md:w-1/2 pl-16 md:pl-0 ${
+                    isEven
+                      ? "md:pr-16 text-left md:text-right"
+                      : "md:pl-16 text-left"
+                  }`}
+                >
+                  <div className="group relative p-6 md:p-8 rounded-3xl bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-700/50 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.1)] hover:shadow-[0_20px_40px_-15px_rgba(168,85,247,0.2)] transition-all duration-500 hover:-translate-y-1">
+                    {/* Watermark Year inside the card */}
+                    <span className="absolute -top-4 -right-2 md:-top-6 md:-right-6 text-5xl md:text-7xl font-black text-slate-900/5 dark:text-white/5 select-none pointer-events-none transition-transform duration-500 group-hover:scale-110">
+                      {item.year.split(" - ")[0]}
+                    </span>
 
-        {/* Bachelor Degree */}
-        <div
-          className="absolute -translate-x-1/2 top-[59%] left-[80%]"
-          data-aos="zoom-in"
-          data-aos-delay="600"
-        >
-          <p className="text-sm font-semibold text-purple-500 text-center mb-2">
-            2022-2026
-          </p>
-          <div className="w-4 h-4 mx-auto rounded-full bg-purple-500 shadow-[0_0_14px_6px_rgba(168,85,247,0.9)]" />
-          <div className="w-48 p-4 mt-8 rounded-xl backdrop-blur-md bg-white/10 border border-purple-500/30 -translate-y-[220px]">
-            <h5 className="text-sm font-bold text-purple-500">
-              {t("education.bachelor_degree")}
-            </h5>
-            <p className="text-xs text-slate-400">
-              {t("education.bachelor_info")}
-            </p>
-          </div>
-        </div>
-      </div>
+                    {/* Icon row */}
+                    <div
+                      className={`flex items-center gap-3 mb-4 ${isEven ? "md:justify-end" : "md:justify-start"}`}
+                    >
+                      <div className="flex items-center justify-center w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400">
+                        <GraduationCap size={20} />
+                      </div>
+                      <span className="text-sm font-bold tracking-widest text-purple-600 dark:text-purple-400 uppercase">
+                        {item.year}
+                      </span>
+                    </div>
 
-      {/* ================= MOBILE ================= */}
-      <div className="md:hidden relative px-6">
-        <motion.div
-          initial={{ height: 0 }}
-          whileInView={{ height: 410 }}
-          transition={{ duration: 1.2, delay: 1.2 }}
-          viewport={{ once: true }}
-          className="absolute left-6 top-0 bottom-0 w-[2px] bg-purple-500/40"
-        />
-        <div className="pl-10 space-y-12">
-          {/* Primary */}
-          <div data-aos="fade-up">
-            <div className="absolute -left-[26px] top-1 w-3 h-3  mx-auto rounded-full bg-purple-500 shadow-[0_0_14px_6px_rgba(168,85,247,0.9)]" />
-            {/* <div className="absolute -left-[26px] top-2 w-3 h-3 rounded-full bg-purple-500 hover:bg-purple-400" /> */}
-            <p className="text-xs font-semibold text-purple-600">2010-2016</p>
-            <h5 className="text-sm font-bold dark:text-white">
-              {t("education.primary_school")}
-            </h5>
-            <p className="text-xs text-slate-400">
-              {t("education.primary_info")}
-            </p>
-          </div>
+                    <h5 className="text-xl md:text-2xl font-bold text-slate-800 dark:text-white mb-3">
+                      {item.title}
+                    </h5>
 
-          {/* Secondary */}
-          <div data-aos="fade-up" data-aos-delay="150">
-            <div className="absolute -left-[26px] top-1 w-3 h-3  mx-auto rounded-full bg-purple-500 shadow-[0_0_14px_6px_rgba(168,85,247,0.9)]" />
-            {/* <div className="absolute -left-[26px] top-2 w-3 h-3 rounded-full bg-purple-500" /> */}
-            <p className="text-xs font-semibold text-purple-600">2016-2019</p>
-            <h5 className="text-sm font-bold dark:text-white">
-              {t("education.secondary_school")}
-            </h5>
-            <p className="text-xs text-slate-400">
-              {t("education.secondary_info")}
-            </p>
-          </div>
+                    <p className="text-sm md:text-base text-slate-600 dark:text-slate-400 leading-relaxed relative z-10">
+                      {item.desc}
+                    </p>
 
-          {/* High School */}
-          <div data-aos="fade-up" data-aos-delay="300">
-            <div className="absolute -left-[26px] top-1 w-3 h-3  mx-auto rounded-full bg-purple-500 shadow-[0_0_14px_6px_rgba(168,85,247,0.9)]" />
+                    {/* Subtle hover glow accent */}
+                    {/* <div className={`absolute bottom-0 w-1/2 h-1 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${isEven ? "right-0" : "left-0"}`} /> */}
+                  </div>
+                </motion.div>
 
-            {/* <div className="absolute -left-[26px] top-2 w-3 h-3 rounded-full bg-purple-500" /> */}
-            <p className="text-xs font-semibold text-purple-600">2019-2022</p>
-            <h5 className="text-sm font-bold dark:text-white">
-              {t("education.high_school")}
-            </h5>
-            <p className="text-xs text-slate-400">
-              {t("education.high_school_info")}
-            </p>
-          </div>
+                {/* --- CENTER NODE --- */}
+                <div className="absolute left-6 md:left-1/2 top-0 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 flex items-center justify-center z-10">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 300,
+                      damping: 20,
+                      delay: 0.1,
+                    }}
+                    className="w-12 h-12 rounded-full bg-white dark:bg-slate-900 border-4 border-purple-500 flex items-center justify-center shadow-[0_0_20px_rgba(168,85,247,0.5)]"
+                  >
+                    <CheckCircle2 size={20} className="text-purple-500" />
+                  </motion.div>
+                </div>
 
-          {/* Bachelor */}
-          <div data-aos="fade-up" data-aos-delay="450">
-            <div className="absolute -left-[26px] top-1 w-3 h-3  mx-auto rounded-full bg-purple-500 shadow-[0_0_14px_6px_rgba(168,85,247,0.9)]" />
-            {/* <div className="absolute -left-[26px] top-2 w-3 h-3 rounded-full bg-purple-500" /> */}
-            <p className="text-xs font-semibold text-purple-600">2022-2026</p>
-            <h5 className="text-sm font-bold dark:text-white">
-              {t("education.bachelor_degree")}
-            </h5>
-            <p className="text-xs text-slate-400">
-              {t("education.bachelor_info")}
-            </p>
-          </div>
+                {/* Empty space for the other side (Desktop) */}
+                <div className="hidden md:block w-1/2" />
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

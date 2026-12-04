@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { galaxyArmA, galaxyArmB } from "../data/galaxy";
+import GalaxyCore from "./GalaxyCore"; // Importing the split component
 
 export default function HeroGalaxy() {
   return (
@@ -76,11 +77,7 @@ export default function HeroGalaxy() {
               >
                 <motion.div
                   animate={{ rotate: -360 }}
-                  transition={{
-                    duration: 36,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
+                  transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
                   className={`flex items-center gap-1.5 rounded-full
                               border px-2 py-1 backdrop-blur-md
                               ${s.bg}
@@ -88,11 +85,7 @@ export default function HeroGalaxy() {
                   title={s.name}
                 >
                   <Icon size={13} className={s.color} />
-                  <span
-                    className="text-[10px] font-bold
-                               text-slate-800 dark:text-slate-100
-                               whitespace-nowrap"
-                  >
+                  <span className="text-[10px] font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">
                     {s.name}
                   </span>
                 </motion.div>
@@ -123,11 +116,7 @@ export default function HeroGalaxy() {
               >
                 <motion.div
                   animate={{ rotate: 360 }}
-                  transition={{
-                    duration: 48,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
+                  transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
                   className={`flex items-center justify-center rounded-full
                               border p-1.5 backdrop-blur-md
                               ${s.bg}
@@ -161,93 +150,8 @@ export default function HeroGalaxy() {
           />
         ))}
 
-        {/* ===== GALACTIC CORE (no black center — pure glow) ===== */}
-        <div className="absolute inset-[30%] grid place-items-center">
-          {/* outer pulsing violet glow */}
-          <motion.div
-            aria-hidden
-            animate={{ scale: [1, 1.15, 1], opacity: [0.8, 1, 0.8] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-0 rounded-full blur-2xl
-                       bg-[radial-gradient(circle,#a78bfa_0%,#7c3aed_40%,transparent_70%)]"
-          />
-          {/* pink secondary glow */}
-          <motion.div
-            aria-hidden
-            animate={{ scale: [1, 1.3, 1], opacity: [0.3, 0.6, 0.3] }}
-            transition={{
-              duration: 4,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 0.5,
-            }}
-            className="absolute inset-0 rounded-full blur-3xl
-                       bg-[radial-gradient(circle,#ec4899_0%,transparent_70%)]"
-          />
-
-          {/* glowing core (no black background) */}
-          <div className="relative grid h-24 w-24 md:h-28 md:w-28 place-items-center rounded-full">
-            {/* rotating conic gradient ring */}
-            <motion.div
-              aria-hidden
-              animate={{ rotate: 360 }}
-              transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-2 rounded-full opacity-70
-                         bg-[conic-gradient(from_0deg,
-                             #7c3aed, #ec4899, #22d3ee, #7c3aed)]
-                         blur-[6px]"
-            />
-
-            {/* three orbiting tech icons in a tiny triangle */}
-            <motion.div
-              aria-hidden
-              animate={{ rotate: 360 }}
-              transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-0"
-            >
-              {[galaxyArmA[0], galaxyArmA[1], galaxyArmA[2]].map((s, i) => {
-                const angle = (i / 3) * 360 - 90; // start at top
-                const rad = (angle * Math.PI) / 180;
-                const r = 26; // % radius inside the core
-                const x = 50 + Math.cos(rad) * r;
-                const y = 50 + Math.sin(rad) * r;
-                const Icon = s?.icon;
-                if (!Icon) return null;
-                return (
-                  <div
-                    key={s.name}
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                    style={{ top: `${y}%`, left: `${x}%` }}
-                  >
-                    <motion.div
-                      animate={{ rotate: -360 }}
-                      transition={{
-                        duration: 14,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
-                      className="grid h-6 w-6 place-items-center rounded-full
-                                 bg-white/80 dark:bg-white/10 backdrop-blur-sm
-                                 border border-white/60 dark:border-white/20"
-                      title={s.name}
-                    >
-                      <Icon size={12} className={s.color} />
-                    </motion.div>
-                  </div>
-                );
-              })}
-            </motion.div>
-
-            {/* center pulsing spark */}
-            <motion.span
-              aria-hidden
-              animate={{ scale: [1, 1.4, 1], opacity: [0.9, 0.4, 0.9] }}
-              transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              className="relative h-2.5 w-2.5 rounded-full bg-violet-500
-                         shadow-[0_0_14px_4px_rgba(139,92,246,0.9)]"
-            />
-          </div>
-        </div>
+        {/* ===== SPLIT COMPONENT: GALACTIC CORE ===== */}
+        <GalaxyCore galaxyArmA={galaxyArmA} />
       </div>
     </motion.div>
   );
