@@ -45,7 +45,7 @@ const Navbar = () => {
         className={`fixed z-50  left-0 right-0 transition-all duration-500 ease-out ${isFloating ? "top-2" : "top-0"}`}
       >
         <div
-          className={`mx-auto w-[calc(100%-1.5rem)] md:w-[calc(100%-3rem)] max-w-6xl xl:max-w-[63%] 
+          className={`mx-auto w-[calc(100%-1.5rem)] md:w-[calc(100%-3rem)] max-w-6xl xl:max-w-[69%] 
                       rounded-2xl
                       flex items-center justify-between px-4 md:px-6 py-3
                       transition-all duration-500 ease-out
