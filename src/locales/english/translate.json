@@ -8,7 +8,7 @@
   },
   "hero": {
     "des_name": "Hello, I'm ",
-    "name": ["Phearak YuTh...", "a Full Stack Developer..."],
+    "full_name": "Nheung Phearakyuth",
     "carrer": "A Full Stack Developer",
     "btn_know": "Know More",
     "des": "who builds web apps end to end — from the database schema up to the interface people actually touch. Lately: booking systems, dashboards, and Khmer-first interfaces.",
@@ -25,17 +25,18 @@
   },
   "education": {
     "our_education": "Education Journey",
+    "description": "A timeline of my academic milestones and the continuous pursuit of knowledge.",
+
     "primary_school": "Primary School",
-    "primary_info": "Learned basic skills, teamwork, and curiosity from an early age.",
+    "primary_info": "Learned fundamental skills, teamwork, and curiosity from an early age.",
 
     "secondary_school": "Secondary School",
-    "secondary_info": "Studied science and math, and joined coding clubs and science fairs.",
-
+    "secondary_info": "Studied science and math, and actively participated in science fairs and school activities.",
     "high_school": "High School",
-    "high_school_info": "Completed a science diploma and excelled in math and computer courses.",
+    "high_school_info": "Completed a science diploma and excelled in mathematics and computer science courses.",
 
     "bachelor_degree": "Bachelor of Computer Science",
-    "bachelor_info": "Studied software engineering and web development, completing real projects."
+    "bachelor_info": "Specialized in software engineering and web development, successfully delivering real-world projects."
   },
   "service": {
     "my_service": "My Services",
@@ -81,7 +82,7 @@
     "my_project": "MY PROJECT",
     "frontend_title": "My Projects",
     "github": "GitHub",
-    "view":"View Project",
+    "view": "View Project",
     "live_demo": "Live Demo",
     "show_more": "Show More",
     "see_less": "See Less",
