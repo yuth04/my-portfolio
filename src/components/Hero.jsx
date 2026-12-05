@@ -36,13 +36,13 @@ const Hero = () => {
               {...m(0.1)}
               className="mb-2  md:mb-0  flex items-center gap-3 font-mono  text-violet-600 dark:text-violet-300 md:text-lg"
             >
-                <span
-                  aria-hidden="true"
-                  className="text-slate-400 dark:text-slate-500"
-                >
-                  &gt;
-                </span>
-                {t("hero.des_name")}
+              <span
+                aria-hidden="true"
+                className="text-slate-400 dark:text-slate-500"
+              >
+                &gt;
+              </span>
+              {t("hero.des_name")}
             </motion.p>
 
             {/* Main Headline (Hardcoded Name) */}
