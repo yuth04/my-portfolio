@@ -34,7 +34,7 @@ const Hero = () => {
             {/* Name / Role */}
             <motion.p
               {...m(0.1)}
-              className="mb-2  md:mb-0  flex items-center gap-3 font-mono  text-violet-600 dark:text-violet-300 md:text-lg"
+              className="mb-4  md:mb-0  flex items-center gap-3 font-mono  text-violet-600 dark:text-violet-300 md:text-lg"
             >
               <span
                 aria-hidden="true"
@@ -51,7 +51,7 @@ const Hero = () => {
               className="text-4xl md:text-[clamp(3.5rem,5vw,5.5rem)] font-extrabold tracking-[-0.04em] leading-[1.05]
                  bg-gradient-to-br from-slate-900 via-slate-800 to-violet-600
                  dark:from-white dark:via-slate-200 dark:to-violet-400
-                 bg-clip-text text-transparent drop-shadow-sm mb-3 md:py-4 md:pb-8"
+                 bg-clip-text text-transparent drop-shadow-sm mb-8 md:mb-0 md:py-4 md:pb-8 " 
             >
               <span className="p">{t("hero.full_name")}</span>
             </motion.h1>
@@ -68,7 +68,7 @@ const Hero = () => {
             </motion.p>
 
             {/* Buttons with 3D Depth */}
-            <motion.div {...m(0.4)} className="flex flex-wrap gap-5">
+            <motion.div {...m(0.4)} className="flex flex-wrap gap-5 mb-10 md:mb-0">
               {/* Primary Button */}
               <motion.a
                 href="#about"
